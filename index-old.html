@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07111f">
+
+    <title>Hora Certa - Relógio Mundial</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- FUNDO -->
+        <div class="background" id="background"></div>
+
+        <!-- CAMADA ESCURA -->
+        <div class="overlay"></div>
+
+
+        <!-- =========================
+             CABEÇALHO
+        ========================== -->
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ◷
+                </div>
+
+                <div>
+                    <strong>HORA CERTA</strong>
+                    <small>Relógio Mundial</small>
+                </div>
+
+            </div>
+
+
+            <div class="live">
+
+                <span></span>
+
+                AO VIVO
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             RELÓGIO PRINCIPAL
+        ========================== -->
+
+        <section class="clock-area">
+
+            <div class="country">
+
+                <div class="flag" id="flag">
+                    🇧🇷
+                </div>
+
+                <div>
+
+                    <h1 id="country">
+                        Brasil
+                    </h1>
+
+                    <p id="city">
+                        Brasília • Horário de Brasília
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="clock"
+                id="clock">
+                00:00:00
+            </div>
+
+
+            <div
+                class="date"
+                id="date">
+                Carregando...
+            </div>
+
+
+            <div
+                class="timezone"
+                id="timezone">
+                America/Sao_Paulo
+            </div>
+
+
+            <!-- INDICADORES -->
+
+            <div
+                class="dots"
+                id="dots">
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CARDS DOS PAÍSES
+        ========================== -->
+
+        <section
+            class="cards"
+            id="cards">
+        </section>
+
+
+        <!-- =========================
+             RODAPÉ
+        ========================== -->
+
+        <footer class="footer">
+
+            <div class="marquee">
+
+                <div class="marquee-track">
+
+                    <span>
+                        Desenvolvido por
+                        <b>Demilson Lemos</b>
+                    </span>
+
+                    <span>•</span>
+
+                    <span>
+                        HORA CERTA
+                    </span>
+
+                    <span>•</span>
+
+                    <span>
+                        Relógio Mundial
+                    </span>
+
+                    <span>•</span>
+
+                    <span>
+                        Desenvolvido por
+                        <b>Demilson Lemos</b>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-line">
+
+                ©
+                <span id="year"></span>
+                • Todos os direitos reservados
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

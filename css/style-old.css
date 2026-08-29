@@ -1,0 +1,971 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+
+    --texto: #ffffff;
+
+    --texto-secundario:
+        rgba(255,255,255,0.72);
+
+    --linha:
+        rgba(255,255,255,0.18);
+
+    --vidro:
+        rgba(5,15,28,0.55);
+
+    --azul:
+        #66e3ff;
+
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+}
+
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #07111f;
+
+    color: var(--texto);
+
+}
+
+
+/* =========================================
+   APLICAÇÃO
+========================================= */
+
+.app {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    min-height: 560px;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   FUNDO
+========================================= */
+
+.background {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-position: center;
+
+    background-size: cover;
+
+    background-repeat: no-repeat;
+
+    transform: scale(1.04);
+
+    transition:
+        background-image 1s ease;
+
+    animation:
+        movimentoFundo
+        14s
+        ease-in-out
+        infinite
+        alternate;
+
+}
+
+
+/* =========================================
+   SOBREPOSIÇÃO
+========================================= */
+
+.overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,0.55),
+            rgba(0,0,0,0.12) 40%,
+            rgba(0,0,0,0.82)
+        );
+
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.topbar {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    padding:
+        22px
+        clamp(18px,4vw,55px);
+
+}
+
+
+/* =========================================
+   MARCA
+========================================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    text-shadow:
+        0 2px 12px #000;
+
+}
+
+
+.brand-icon {
+
+    font-size: 38px;
+
+    color:
+        var(--azul);
+
+}
+
+
+.brand strong {
+
+    display: block;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.brand small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color:
+        var(--texto-secundario);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   AO VIVO
+========================================= */
+
+.live {
+
+    padding:
+        8px
+        13px;
+
+    border:
+
+        1px solid
+        var(--linha);
+
+    border-radius: 50px;
+
+    background:
+        rgba(0,0,0,0.30);
+
+    backdrop-filter:
+        blur(10px);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+.live span {
+
+    display: inline-block;
+
+    width: 7px;
+
+    height: 7px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+
+    background: #45ff87;
+
+    box-shadow:
+        0 0 12px #45ff87;
+
+}
+
+
+/* =========================================
+   ÁREA DO RELÓGIO
+========================================= */
+
+.clock-area {
+
+    position: relative;
+
+    z-index: 3;
+
+    text-align: center;
+
+    padding:
+        3vh 18px 0;
+
+}
+
+
+/* =========================================
+   PAÍS
+========================================= */
+
+.country {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    text-align: left;
+
+}
+
+
+.flag {
+
+    font-size: 52px;
+
+    filter:
+        drop-shadow(
+            0 4px 8px #000
+        );
+
+}
+
+
+.country h1 {
+
+    font-size:
+        clamp(
+            25px,
+            4vw,
+            45px
+        );
+
+    line-height: 1;
+
+    font-weight: 800;
+
+}
+
+
+.country p {
+
+    margin-top: 7px;
+
+    color:
+        var(--texto-secundario);
+
+    font-size:
+        clamp(
+            12px,
+            1.6vw,
+            15px
+        );
+
+}
+
+
+/* =========================================
+   RELÓGIO
+========================================= */
+
+.clock {
+
+    margin-top:
+        clamp(
+            18px,
+            3vh,
+            35px
+        );
+
+    font-size:
+        clamp(
+            70px,
+            14vw,
+            190px
+        );
+
+    line-height: 0.9;
+
+    font-weight: 200;
+
+    letter-spacing:
+        clamp(
+            2px,
+            1vw,
+            10px
+        );
+
+    font-variant-numeric:
+        tabular-nums;
+
+    text-shadow:
+        0 8px 35px
+        rgba(0,0,0,0.75);
+
+}
+
+
+/* =========================================
+   DATA
+========================================= */
+
+.date {
+
+    margin-top: 20px;
+
+    font-size:
+        clamp(
+            14px,
+            2vw,
+            20px
+        );
+
+    font-weight: 600;
+
+    text-transform:
+        capitalize;
+
+    text-shadow:
+        0 2px 10px #000;
+
+}
+
+
+/* =========================================
+   FUSO
+========================================= */
+
+.timezone {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding:
+        5px
+        10px;
+
+    border:
+        1px solid
+        var(--linha);
+
+    border-radius: 50px;
+
+    background:
+        rgba(0,0,0,0.25);
+
+    color:
+        var(--texto-secundario);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.dots {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+}
+
+
+.dot {
+
+    width: 9px;
+
+    height: 9px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.38);
+
+    cursor: pointer;
+
+    transition:
+        0.3s;
+
+}
+
+
+.dot.active {
+
+    width: 30px;
+
+    border-radius: 20px;
+
+    background: #fff;
+
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.cards {
+
+    position: absolute;
+
+    z-index: 4;
+
+    left: 50%;
+
+    bottom: 82px;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        min(
+            940px,
+            calc(100% - 30px)
+        );
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 10px;
+
+}
+
+
+.card {
+
+    padding: 13px;
+
+    border:
+        1px solid
+        var(--linha);
+
+    border-radius: 16px;
+
+    background:
+        rgba(7,17,31,0.48);
+
+    backdrop-filter:
+        blur(12px);
+
+    cursor: pointer;
+
+    transition:
+        0.3s;
+
+}
+
+
+.card:hover {
+
+    transform:
+        translateY(-4px);
+
+    background:
+        rgba(7,17,31,0.72);
+
+}
+
+
+.card.active {
+
+    border-color:
+        rgba(255,255,255,0.50);
+
+    background:
+        rgba(7,17,31,0.72);
+
+}
+
+
+.card-flag {
+
+    font-size: 23px;
+
+}
+
+
+.card strong {
+
+    margin-left: 7px;
+
+    font-size: 13px;
+
+}
+
+
+.card p {
+
+    margin-top: 6px;
+
+    color:
+        var(--texto-secundario);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.footer {
+
+    position: absolute;
+
+    z-index: 10;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    text-align: center;
+
+    background:
+        rgba(3,8,15,0.72);
+
+    border-top:
+        1px solid
+        var(--linha);
+
+    backdrop-filter:
+        blur(12px);
+
+}
+
+
+/* =========================================
+   TEXTO PASSANDO
+========================================= */
+
+.marquee {
+
+    width: 100%;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    padding: 9px 0;
+
+}
+
+
+.marquee-track {
+
+    display: inline-flex;
+
+    gap: 32px;
+
+    min-width: max-content;
+
+    animation:
+        passarTexto
+        22s
+        linear
+        infinite;
+
+    color:
+        rgba(255,255,255,0.85);
+
+    font-size: 12px;
+
+}
+
+
+.marquee-track b {
+
+    color:
+        var(--azul);
+
+}
+
+
+/* =========================================
+   LINHA INFERIOR
+========================================= */
+
+.footer-line {
+
+    padding-bottom: 7px;
+
+    color:
+        rgba(255,255,255,0.42);
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================
+   ANIMAÇÕES
+========================================= */
+
+@keyframes passarTexto {
+
+    from {
+
+        transform:
+            translateX(0);
+
+    }
+
+    to {
+
+        transform:
+            translateX(-50%);
+
+    }
+
+}
+
+
+@keyframes movimentoFundo {
+
+    from {
+
+        transform:
+            scale(1.04);
+
+    }
+
+    to {
+
+        transform:
+            scale(1.11);
+
+    }
+
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media(max-width:700px) {
+
+    html,
+    body {
+
+        overflow: hidden;
+
+    }
+
+
+    .app {
+
+        height: 100svh;
+
+        min-height: 520px;
+
+    }
+
+
+    .topbar {
+
+        padding:
+            15px;
+
+    }
+
+
+    .brand-icon {
+
+        font-size: 28px;
+
+    }
+
+
+    .brand strong {
+
+        font-size: 12px;
+
+    }
+
+
+    .brand small {
+
+        font-size: 9px;
+
+    }
+
+
+    .live {
+
+        font-size: 9px;
+
+        padding:
+            6px 9px;
+
+    }
+
+
+    .clock-area {
+
+        padding-top: 6vh;
+
+    }
+
+
+    .flag {
+
+        font-size: 40px;
+
+    }
+
+
+    .country h1 {
+
+        font-size: 27px;
+
+    }
+
+
+    .country p {
+
+        font-size: 11px;
+
+    }
+
+
+    .clock {
+
+        margin-top: 30px;
+
+        font-size:
+            clamp(
+                60px,
+                20vw,
+                105px
+            );
+
+        letter-spacing: 1px;
+
+    }
+
+
+    .date {
+
+        margin-top: 15px;
+
+        font-size: 13px;
+
+    }
+
+
+    .dots {
+
+        margin-top: 16px;
+
+    }
+
+
+    .cards {
+
+        bottom: 66px;
+
+        width:
+            calc(100% - 24px);
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+        gap: 8px;
+
+    }
+
+
+    .card {
+
+        padding: 10px;
+
+    }
+
+
+    .card strong {
+
+        font-size: 11px;
+
+    }
+
+
+    .card p {
+
+        font-size: 9px;
+
+    }
+
+
+    .marquee-track {
+
+        font-size: 10px;
+
+        animation-duration:
+            18s;
+
+    }
+
+}
+
+
+/* =========================================
+   TELAS BAIXAS
+========================================= */
+
+@media(
+    max-height:650px
+) and (
+    min-width:701px
+) {
+
+    .clock-area {
+
+        padding-top: 0;
+
+    }
+
+
+    .clock {
+
+        margin-top: 15px;
+
+        font-size:
+            clamp(
+                60px,
+                10vw,
+                120px
+            );
+
+    }
+
+
+    .date {
+
+        margin-top: 10px;
+
+    }
+
+
+    .dots {
+
+        margin-top: 10px;
+
+    }
+
+
+    .cards {
+
+        bottom: 65px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUZIR ANIMAÇÕES
+========================================= */
+
+@media(
+    prefers-reduced-motion: reduce
+) {
+
+    .background,
+    .marquee-track {
+
+        animation: none;
+
+    }
+
+}
